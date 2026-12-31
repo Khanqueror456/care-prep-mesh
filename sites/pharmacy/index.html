@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MedMatch Pharmacy — Brand &amp; Manufacturer Stock Checker</title>
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+      :root { --accent: #4338ca; --accent-soft: #eef2ff; }
+      .peer-nav { display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.84rem; margin-top: 4px; }
+      .peer-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
+      .peer-nav a:hover { text-decoration: underline; }
+    </style>
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>MedMatch Pharmacy</h1>
+            <p>Bengaluru · Exact Brand &amp; Manufacturer Stock Engine (Seeded Demo Data)</p>
+            <nav class="peer-nav" aria-label="Connected CarePrep sites">
+              <a href="http://127.0.0.1:8081/">↗ ClearPrep Diagnostics (Lab Hub)</a>
+              <a href="http://[::1]:8083/">↗ PulseCare Clinic</a>
+            </nav>
+          </div>
+        </div>
+        <span class="badge badge-blue">Open Agentic Site 2 of 3 · Peer</span>
+      </header>
+
+      <div id="page-notice" class="notice" hidden></div>
+
+      <div class="layout-grid">
+        <main>
+          <section class="card" aria-labelledby="search-heading">
+            <h2 id="search-heading">1. Check Exact Brand &amp; Manufacturer Stock</h2>
+            <form id="search-form" class="inline-form" style="flex-wrap:wrap">
+              <input id="search-brand" type="text" placeholder="Brand (e.g., Thyronorm)">
+              <input id="search-mfg" type="text" placeholder="Company (e.g., Abbott)">
+              <input id="search-strength" type="text" placeholder="Strength (e.g., 50mcg)">
+              <button type="submit" class="btn-primary">Check Stock</button>
+            </form>
+            <div class="chips-row">
+              <button type="button" class="btn-chip" data-preset-search="Thyronorm|Abbott|50mcg">Thyronorm 50mcg (Abbott)</button>
+              <button type="button" class="btn-chip" data-preset-search="Glycomet|USV|500mg">Glycomet 500mg (USV)</button>
+              <button type="button" class="btn-chip" data-preset-search="Warf|Cipla|5mg">Warf 5mg (Cipla)</button>
+            </div>
+            <div id="search-results" style="margin-top:10px"></div>
+          </section>
+
+          <section class="card" aria-labelledby="inv-heading">
+            <h2 id="inv-heading">2. Inventory &amp; Exact-Salt Branches</h2>
+            <div class="chips-row" style="margin-bottom:8px;align-items:center">
+              <label for="pickup-qty" class="small-meta" style="margin:0;font-weight:600">Quantity (packs):</label>
+              <input id="pickup-qty" type="text" value="1" style="max-width:70px">
+            </div>
+            <div id="inventory-list" class="tests-grid"></div>
+          </section>
+        </main>
+
+        <aside>
+          <section class="card" aria-labelledby="sel-heading">
+            <h2 id="sel-heading">Active Selection &amp; NTI Check</h2>
+            <div id="selection-panel"></div>
+          </section>
+
+          <section class="card" aria-labelledby="approval-heading">
+            <h2 id="approval-heading">Optional: Doctor Approval Code</h2>
+            <p class="muted">Required only when substituting an NTI brand.</p>
+            <form id="approval-form" class="field-stack">
+              <input id="approval-code" type="text" placeholder="e.g., APR-DRROHA-METF">
+              <input id="approval-item-id" type="text" placeholder="Approved item ID">
+              <input id="approval-doctor" type="text" placeholder="Doctor name">
+              <button type="submit" class="btn-chip">Record Approval</button>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="reserve-heading">
+            <h2 id="reserve-heading">Reserve Pickup</h2>
+            <p id="reservation-summary" class="small-meta"></p>
+            <form id="reserve-form" class="field-stack">
+              <div>
+                <label for="patient-name">Pickup Name</label>
+                <input id="patient-name" type="text" placeholder="e.g., Aarav Sharma" required>
+              </div>
+              <div>
+                <label for="patient-phone">Phone Number</label>
+                <input id="patient-phone" type="tel" placeholder="e.g., 9876543210" required>
+              </div>
+              <button type="submit" class="btn-primary">Reserve Pickup</button>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="res-list-heading">
+            <h2 id="res-list-heading">Confirmed Reservations</h2>
+            <div id="reservations-list"></div>
+          </section>
+
+          <section class="card" aria-labelledby="receipts-heading">
+            <h2 id="receipts-heading">Action Guardrails Audit Log</h2>
+            <div id="receipts-list"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask MedMatch Pharmacy</h2>
+        <p>Verify stock by exact company/brand, inspect same-salt alternatives, check NTI substitution rules with PulseCare Clinic, and reserve a branch pickup.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

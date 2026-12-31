@@ -1,0 +1,7 @@
+{
+  "protocol": "careprep-agent-mcp/v1",
+  "network": "clearprep_lab",
+  "front_man": "lab_coordinator",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

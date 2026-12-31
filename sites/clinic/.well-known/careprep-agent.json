@@ -1,0 +1,7 @@
+{
+  "protocol": "careprep-agent-mcp/v1",
+  "network": "pulsecare_clinic",
+  "front_man": "clinic_scheduler",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

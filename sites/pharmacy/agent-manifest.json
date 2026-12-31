@@ -1,0 +1,85 @@
+{
+  "brand": "MedMatch Pharmacy Assistant",
+  "networks": [
+    {
+      "name": "medmatch_pharmacy",
+      "front_man": "pharmacy_advisor",
+      "hocon": "./medmatch_pharmacy.network.json",
+      "description": "Verify medicine availability by exact brand and manufacturer across branches, surface NTI substitution warnings, check doctor approval policy via PulseCare Clinic, and reserve pickups.",
+      "tags": [
+        "agentified-website",
+        "healthcare",
+        "pharmacy",
+        "action-guardrails"
+      ],
+      "sample_queries": [
+        "Do you have Thyronorm 50mcg by Abbott in stock, and at which branch?",
+        "What same-salt alternatives exist for Levothyroxine Sodium 50mcg and can I switch brands safely?",
+        "Ask PulseCare Clinic whether Dr. Rohan Kulkarni approves switching Glycomet 500mg to Merck Glucophage.",
+        "Can you book a diagnostic blood test or deliver medicines to my home?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://[::1]:8083"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the partner sites in allowed_peers after the visitor agrees on a consent card."
+  },
+  "agent_mcp": {
+    "protocol": "careprep-agent-mcp/v1",
+    "network": "medmatch_pharmacy",
+    "front_man": "pharmacy_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#4338ca"
+  },
+  "linking": {
+    "protocol": "careprep-link/v1",
+    "exports": [
+      {
+        "network": "medmatch_pharmacy",
+        "front_man": "pharmacy_advisor",
+        "aliases": [
+          "medmatch_pharmacy",
+          "pharmacy_advisor"
+        ],
+        "url": "medmatch_pharmacy"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pharmacy_state",
+      "check_brand_stock",
+      "find_exact_salt_alternatives",
+      "select_medicine_for_pickup",
+      "record_doctor_approval",
+      "reserve_medicine_pickup"
+    ]
+  }
+}

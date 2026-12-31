@@ -1,0 +1,18 @@
+{
+  "protocol": "careprep-link/v1",
+  "exports": [
+    {
+      "network": "clearprep_lab",
+      "front_man": "lab_coordinator",
+      "aliases": [
+        "clearprep_lab",
+        "lab_coordinator"
+      ],
+      "url": "clearprep_lab"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

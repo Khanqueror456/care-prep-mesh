@@ -1,0 +1,7 @@
+{
+  "protocol": "careprep-agent-mcp/v1",
+  "network": "medmatch_pharmacy",
+  "front_man": "pharmacy_advisor",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ClearPrep Diagnostics — Prep & Slot Coordinator</title>
+    <link rel="stylesheet" href="assistant.css">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <div class="brand-row">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <div>
+            <h1>ClearPrep Diagnostics</h1>
+            <p>Indiranagar, Bengaluru · Deterministic Prep &amp; Turnaround Planner (Seeded Demo Data)</p>
+            <nav class="peer-nav" aria-label="Connected CarePrep sites" style="display:flex;flex-wrap:wrap;gap:10px;font-size:0.84rem;margin-top:4px">
+              <a href="http://localhost:8082/" style="color:var(--accent);text-decoration:none;font-weight:600">↗ MedMatch Pharmacy</a>
+              <a href="http://[::1]:8083/" style="color:var(--accent);text-decoration:none;font-weight:600">↗ PulseCare Clinic</a>
+            </nav>
+          </div>
+        </div>
+        <span class="badge badge-green">Open Agentic Site 1 of 3 · Hub</span>
+      </header>
+
+      <div id="page-notice" class="notice" hidden></div>
+
+      <div class="layout-grid">
+        <main>
+          <section class="card" aria-labelledby="tests-heading">
+            <h2 id="tests-heading">1. Select Diagnostic Tests</h2>
+            <p class="muted">Every button and the AI assistant share the same deterministic prep engine and guardrail rules.</p>
+            <div id="tests-list" class="tests-grid"></div>
+          </section>
+
+          <section class="card" aria-labelledby="meds-heading">
+            <h2 id="meds-heading">2. Local Medications &amp; Supplements (Optional)</h2>
+            <p class="muted">Stays strictly inside your browser to detect draw-timing conflicts (never sent to partner sites).</p>
+            <form id="med-form" class="inline-form">
+              <input id="med-input" type="text" placeholder="e.g., Thyronorm 50mcg (Abbott)">
+              <button type="submit" class="btn-primary">Add</button>
+            </form>
+            <div class="chips-row">
+              <button type="button" class="btn-chip" data-preset-med="Thyronorm 50mcg (Abbott)">+ Thyronorm 50mcg</button>
+              <button type="button" class="btn-chip" data-preset-med="Metformin 500mg">+ Metformin 500mg</button>
+              <button type="button" class="btn-chip" data-preset-med="Biotin 10mg">+ Biotin 10mg</button>
+            </div>
+            <div id="meds-chips" class="chips-row"></div>
+          </section>
+
+          <section class="card" aria-labelledby="slots-heading">
+            <h2 id="slots-heading">3. Choose Sample Collection Slot</h2>
+            <p class="muted">Afternoon slots are deterministically blocked when a morning fasting panel is selected.</p>
+            <div id="slots-list" class="slots-grid"></div>
+          </section>
+
+          <section class="card" aria-labelledby="handoff-heading">
+            <h2 id="handoff-heading">Clinic Handoff Privacy Preview</h2>
+            <div id="handoff-panel"></div>
+          </section>
+        </main>
+
+        <aside>
+          <section class="card" aria-labelledby="plan-heading">
+            <h2 id="plan-heading">Live Prep Plan &amp; SLA</h2>
+            <div id="prep-plan-panel"></div>
+          </section>
+
+          <section class="card" aria-labelledby="booking-heading">
+            <h2 id="booking-heading">Confirm Sample Collection</h2>
+            <p id="booking-summary" class="small-meta"></p>
+            <form id="booking-form" class="field-stack">
+              <div>
+                <label for="patient-name">Patient Name</label>
+                <input id="patient-name" type="text" placeholder="e.g., Aarav Sharma" required>
+              </div>
+              <div>
+                <label for="patient-phone">Phone Number</label>
+                <input id="patient-phone" type="tel" placeholder="e.g., 9876543210" required>
+              </div>
+              <button type="submit" class="btn-primary">Confirm Lab Booking</button>
+            </form>
+          </section>
+
+          <section class="card" aria-labelledby="bookings-heading">
+            <h2 id="bookings-heading">Confirmed Bookings</h2>
+            <div id="bookings-list"></div>
+          </section>
+
+          <section class="card" aria-labelledby="receipts-heading">
+            <h2 id="receipts-heading">Action Guardrails Audit Log</h2>
+            <p class="muted">Live verification receipts from the shared <code>action-guardrails</code> package.</p>
+            <div id="receipts-list"></div>
+          </section>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask ClearPrep Diagnostics</h2>
+        <p>Plan fasting and hydration rules, check medication timing warnings, pick a valid morning slot, and confirm your booking.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>

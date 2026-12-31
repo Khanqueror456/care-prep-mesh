@@ -1,0 +1,18 @@
+{
+  "protocol": "careprep-link/v1",
+  "exports": [
+    {
+      "network": "pulsecare_clinic",
+      "front_man": "clinic_scheduler",
+      "aliases": [
+        "pulsecare_clinic",
+        "clinic_scheduler"
+      ],
+      "url": "pulsecare_clinic"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

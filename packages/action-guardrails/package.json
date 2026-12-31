@@ -1,0 +1,26 @@
+{
+  "name": "careprep-action-guardrails",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic precondition, state-version, temporal-dependency, and safety-gate guardrails for Open Agentic Web site actions.",
+  "type": "module",
+  "exports": {
+    "./guardrails": "./src/guardrails.js",
+    "./rules": "./src/rules.js"
+  },
+  "files": [
+    "src",
+    "tests",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "keywords": [
+    "open-agentic-web",
+    "guardrails",
+    "site-actions",
+    "deterministic",
+    "zero-dependencies"
+  ],
+  "license": "MIT"
+}

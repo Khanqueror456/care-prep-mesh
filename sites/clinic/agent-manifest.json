@@ -1,0 +1,83 @@
+{
+  "brand": "PulseCare Clinic Assistant",
+  "networks": [
+    {
+      "name": "pulsecare_clinic",
+      "front_man": "clinic_scheduler",
+      "hocon": "./pulsecare_clinic.network.json",
+      "description": "Find report-gated follow-up slots after a verified lab report release time, verify doctor brand-substitution policies, and confirm follow-up appointments.",
+      "tags": [
+        "agentified-website",
+        "healthcare",
+        "clinic",
+        "action-guardrails"
+      ],
+      "sample_queries": [
+        "Which doctors consult here and what are their consultation fees?",
+        "If my lab report is ready at 2027-01-13T12:30:00+05:30, which follow-up slots with Dr. Meera Nair are eligible vs blocked?",
+        "Does Dr. Meera Nair approve switching Levothyroxine Sodium from Thyronorm to Eltroxin (GSK)?",
+        "Can you collect my blood sample or dispense medicines directly?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Authoritative clinic schedule and substitution-policy site; shares read actions with authorized CarePrep peers via bridge."
+  },
+  "agent_mcp": {
+    "protocol": "careprep-agent-mcp/v1",
+    "network": "pulsecare_clinic",
+    "front_man": "clinic_scheduler",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0369a1"
+  },
+  "linking": {
+    "protocol": "careprep-link/v1",
+    "exports": [
+      {
+        "network": "pulsecare_clinic",
+        "front_man": "clinic_scheduler",
+        "aliases": [
+          "pulsecare_clinic",
+          "clinic_scheduler"
+        ],
+        "url": "pulsecare_clinic"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_clinic_state",
+      "get_followup_slots_after",
+      "check_doctor_brand_approval",
+      "set_report_gate",
+      "select_followup_slot",
+      "confirm_followup_booking"
+    ]
+  }
+}
