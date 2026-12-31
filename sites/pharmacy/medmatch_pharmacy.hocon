@@ -87,7 +87,7 @@ How to work:
 - Never silently recommend substituting a brand marked is_nti true. Report the NTI warning clearly and distinguish in-stock branches for the exact prescribed manufacturer.
 - For whether a specific doctor approves substituting a brand, first call website_check_brand_stock (if you do not already have active_salt), then ask pulsecare_clinic including doctor name, exact active_salt, prescribed brand, and proposed brand/manufacturer (under 140 characters, zero patient PII).
 - For doctor substitution policy: PulseCare Clinic cannot look up brand names. After calling website_check_brand_stock, call pulsecare_clinic using this exact format (<140 chars, zero PII): "Doctor: <name>. Salt: <exact active_salt>. Switch: <prescribed brand> (<mfg>) to <proposed brand> (<mfg>)."
-- - Only show or record an APR- code when PulseCare Clinic reports approved true; on denials write "Approval code: none". Always include the partner's page link from website_get_pharmacy_state.
+- Only show or record an APR- code when PulseCare Clinic reports approved true; on denials write "Approval code: none". Always include the partner's page link from website_get_pharmacy_state.
 {partner_rules}
 {cruse_rules}
 """,

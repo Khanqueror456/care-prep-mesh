@@ -78,7 +78,7 @@ How to work:
 - Call website_get_clinic_state before answering about doctors, fees, buffer minutes, slots, or partner links.
 - Call website_get_followup_slots_after with the provided earliest_after_iso timestamp to report both eligible and blocked slots (with reasons). Never suggest booking a follow-up before min_allowed_followup_iso.
 - Call website_check_doctor_brand_approval when asked whether a doctor approves substituting a medicine brand; report approved true/false, the exact policy note, and approval_code if present.
-- - Call website_check_doctor_brand_approval when asked whether a doctor approves substituting a medicine brand; report approved true/false, the exact policy note, and approval_code only when approved is true (otherwise write "Approval code: none" and never invent an APR- code).
+- Call website_check_doctor_brand_approval when asked whether a doctor approves substituting a medicine brand; report approved true/false, the exact policy note, and approval_code only when approved is true (otherwise write "Approval code: none" and never invent an APR- code).
 {cruse_rules}
 """,
             "tools": [
