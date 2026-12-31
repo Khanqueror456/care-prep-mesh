@@ -2,15 +2,15 @@ import { DOCTORS } from '../data.js';
 import { createClinicPage } from '../clinicEngine.js';
 
 const PARTNER_LINKS = {
-  clearprep_diagnostics: 'http://127.0.0.1:8081/',
-  medmatch_pharmacy: 'http://localhost:8082/'
+  clearprep_diagnostics: 'https://careprep-lab.vercel.app/',
+  medmatch_pharmacy: 'https://careprep-pharmacy.vercel.app/'
 };
 
 class BridgeActions {
   // Exact origins allowed to read clinic schedule & policy (Lab hub + Pharmacy peer, enabling 2-hop calls)
   static CALLERS = [
-    'http://127.0.0.1:8081',
-    'http://localhost:8082'
+    'https://careprep-lab.vercel.app',
+    'https://careprep-pharmacy.vercel.app'
   ];
 
   static registerActions(actions) {

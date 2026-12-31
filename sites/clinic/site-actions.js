@@ -1,8 +1,8 @@
 import { App } from './app.js';
 
 const PARTNER_LINKS = {
-  clearprep_diagnostics: 'http://127.0.0.1:8081/',
-  medmatch_pharmacy: 'http://localhost:8082/'
+  clearprep_diagnostics: 'https://careprep-lab.vercel.app/',
+  medmatch_pharmacy: 'https://careprep-pharmacy.vercel.app/'
 };
 
 class SiteActions {

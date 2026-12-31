@@ -1,15 +1,15 @@
 import { createPharmacyPage } from '../pharmacyEngine.js';
 
 const PARTNER_LINKS = {
-  clearprep_diagnostics: 'http://127.0.0.1:8081/',
-  pulsecare_clinic: 'http://[::1]:8083/'
+  clearprep_diagnostics: 'https://careprep-lab.vercel.app/',
+  pulsecare_clinic: 'https://careprep-clinic.vercel.app/'
 };
 
 class BridgeActions {
   // Exact origins allowed to read public pharmacy stock (Lab hub + Clinic peer)
   static CALLERS = [
-    'http://127.0.0.1:8081',
-    'http://[::1]:8083'
+    'https://careprep-lab.vercel.app',
+    'https://careprep-clinic.vercel.app'
   ];
 
   static registerActions(actions) {

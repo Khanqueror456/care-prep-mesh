@@ -16,8 +16,8 @@
     "version": 1
   },
   "link_labels": {
-    "http://localhost:8082/medmatch_pharmacy": "MedMatch Pharmacy",
-    "http://[::1]:8083/pulsecare_clinic": "PulseCare Clinic"
+    "https://careprep-pharmacy.vercel.app/medmatch_pharmacy": "MedMatch Pharmacy",
+    "https://careprep-clinic.vercel.app/pulsecare_clinic": "PulseCare Clinic"
   },
   "commondefs": {
     "replacement_strings": {
@@ -51,8 +51,8 @@
         "website_get_lab_state",
         "website_select_lab_slot",
         "website_confirm_lab_booking",
-        "http://localhost:8082/medmatch_pharmacy",
-        "http://[::1]:8083/pulsecare_clinic"
+        "https://careprep-pharmacy.vercel.app/medmatch_pharmacy",
+        "https://careprep-clinic.vercel.app/pulsecare_clinic"
       ]
     },
     {

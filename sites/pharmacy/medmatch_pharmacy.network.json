@@ -16,7 +16,7 @@
     "version": 1
   },
   "link_labels": {
-    "http://[::1]:8083/pulsecare_clinic": "PulseCare Clinic"
+    "https://careprep-clinic.vercel.app/pulsecare_clinic": "PulseCare Clinic"
   },
   "commondefs": {
     "replacement_strings": {
@@ -52,7 +52,7 @@
         "website_select_medicine_for_pickup",
         "website_record_doctor_approval",
         "website_reserve_medicine_pickup",
-        "http://[::1]:8083/pulsecare_clinic"
+        "https://careprep-clinic.vercel.app/pulsecare_clinic"
       ]
     },
     {

@@ -1,8 +1,8 @@
 import { App } from './app.js';
 
 const PARTNER_LINKS = {
-  medmatch_pharmacy: 'http://localhost:8082/',
-  pulsecare_clinic: 'http://[::1]:8083/'
+  medmatch_pharmacy: 'https://careprep-pharmacy.vercel.app/',
+  pulsecare_clinic: 'https://careprep-clinic.vercel.app/'
 };
 
 class SiteActions {

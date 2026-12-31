@@ -1,8 +1,8 @@
 import { App } from './app.js';
 
 const PARTNER_LINKS = {
-  clearprep_diagnostics: 'http://127.0.0.1:8081/',
-  pulsecare_clinic: 'http://[::1]:8083/'
+  clearprep_diagnostics: 'https://careprep-lab.vercel.app/',
+  pulsecare_clinic: 'https://careprep-clinic.vercel.app/'
 };
 
 class SiteActions {
